@@ -51,12 +51,12 @@ export async function getTodos(user_id) {
   }
 }
 
-export async function getTodo(todo) {
+export async function getTodo(todo, user_id) {
   const query = `
-    Select * from todos WHERE title = $1 
-`;
-  try {
-    const { rows } = await pool.query(query, [todo]);
+    Select * from todos WHERE title = $1 and user_id = $2
+`
+ try {
+    const { rows } = await pool.query(query, [todo, user_id]);
     return rows;
   } catch (err) {
     throw handleDbError(err);
