@@ -61,9 +61,10 @@ export async function showTodos(req, res) {
   return;
 }
 
-export async function showTodo(req, res, todo) {
-  
-  const result = await getTodo(todo);
+export async function showTodo(req, res) {
+
+const userId = req.user.id;
+ const result = await getTodo(req.params.name, userId);
 
   const todos = JSON.stringify(result);
 
