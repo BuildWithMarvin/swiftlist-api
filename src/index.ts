@@ -1,7 +1,7 @@
 import app from './app.js';
 import redisClient from './config/redisClient.js';
 import { testDatabaseConnection } from"./config/db.js";
-import config from '../config.js';
+import config from './config.js';
 
 /*
  TODO: Implement Graceful Shutdown.
@@ -13,7 +13,7 @@ async function startApplication() {
 
   await testDatabaseConnection();
 
-  const PORT = config.PORT || 3000;
+  const PORT = config.port || 3000;
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`server runs on ${PORT}`);
   });
